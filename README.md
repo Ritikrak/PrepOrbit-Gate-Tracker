@@ -179,22 +179,42 @@ PrepOrbit can enable browser notifications and include a notification service wo
 
 This project is a client-side app: remote scheduled Web Push delivery is not configured. A VAPID key pair and a server-side subscription/sender service are required for push notifications delivered while the app is closed.
 
-## Production Deployment
+## Deploy on Render
 
-Build the app:
+PrepOrbit is a Vite single-page app, so deploy it on Render as a **Static Site**:
+
+1. Push the project to a GitHub repository and sign in to [Render](https://render.com/).
+2. Select **New + -> Static Site**, connect the repository, and choose the branch to deploy.
+3. Configure the site:
+
+   | Setting | Value |
+   | --- | --- |
+   | Root Directory | Leave blank (repository root) |
+   | Build Command | `npm ci && npm run build` |
+   | Publish Directory | `dist` |
+
+4. If you want cloud accounts and syncing, add these under **Environment** before deploying:
+
+   | Key | Value |
+   | --- | --- |
+   | `VITE_SUPABASE_URL` | Your Supabase project URL |
+   | `VITE_SUPABASE_ANON_KEY` | Your Supabase anon/public key |
+
+   These are Vite build-time variables, so trigger a new deploy after adding or changing them. Do not use a Supabase service-role key.
+5. Select **Create Static Site**. When the deploy finishes, open the `onrender.com` URL shown in the Render dashboard.
+
+The app also works without Supabase environment variables, using browser-local storage. For Supabase mode, run [`supabase/schema.sql`](./supabase/schema.sql) in your project's SQL Editor, enable the Email provider, and add your Render URL (for example, `https://your-site.onrender.com`) to **Authentication -> URL Configuration -> Redirect URLs**. If using email confirmation, configure the confirmation redirect URL there as well.
+
+Render automatically redeploys when new commits are pushed to the connected branch. You can also deploy manually from the site's dashboard.
+
+To build locally before deploying:
 
 ```bash
+npm ci
 npm run build
 ```
 
-Deploy the generated `dist/` directory to a static hosting platform such as Vercel, Netlify, Cloudflare Pages, or GitHub Pages.
-
-If Supabase is enabled:
-
-1. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the hosting provider.
-2. Rebuild/deploy after changing environment variables.
-3. Add the deployed URL to Supabase Authentication allowed redirect URLs.
-4. Ensure the hosting platform serves `/index.html` for client-side routes if route rewrites are added.
+The production files are generated in `dist/`.
 
 ## Planning and Data Caveats
 
