@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f6" />
+    <meta name="description" content="PrepOrbit helps you track GATE CSE syllabus progress, plan focused study sessions, practice PYQs, and stay on top of revisions." />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let preferences = {};
+        try {
+          const saved = localStorage.getItem("gate-2027-study-plan-v1");
+          preferences = saved ? JSON.parse(saved).preferences || {} : {};
+          const appearance = localStorage.getItem("gate-2027-appearance-v1");
+          if (appearance) preferences = { ...preferences, ...JSON.parse(appearance) };
+        } catch (error) {
+          console.error("Could not restore appearance preferences before startup:", error);
+        }
+        const mode = ["light", "dark", "system"].includes(preferences.theme) ? preferences.theme : "system";
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = mode === "system" ? (prefersDark ? "dark" : "light") : mode;
+        root.dataset.themeMode = mode;
+        if (preferences.accentColor) root.dataset.accent = preferences.accentColor;
+        if (preferences.layoutDensity) root.dataset.density = preferences.layoutDensity;
+        if (preferences.cornerStyle) root.dataset.corners = preferences.cornerStyle;
+        if (preferences.fontSize) root.dataset.fontSize = preferences.fontSize;
+      })();
+    </script>
+    <title>PrepOrbit — Your GATE CSE Progress Planner</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+.auth-page{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#edf2e8 0,transparent 55%),#f8f8f6}.auth-card{width:min(100%,410px);padding:36px;border:1px solid #eceee9;border-radius:16px;background:#fff;box-shadow:0 20px 60px #2533210c}.auth-brand{margin:0 0 42px}.auth-card>.eyebrow{margin-bottom:9px}.auth-card h1{margin:0;color:#303631;font-family:Georgia,"Times New Roman",serif;font-size:28px;font-weight:500;letter-spacing:-.4px}.auth-description{margin:8px 0 25px;color:#929790;font-size:11px}.auth-input{height:40px;padding:0 11px;margin-bottom:16px}.auth-submit{width:100%;margin-top:5px}.auth-submit:disabled{opacity:.65;cursor:wait}.auth-message{margin:0 0 12px;color:#b46052;font-size:10px;line-height:1.5}.auth-switch{margin:18px 0 0;color:#8f948d;text-align:center;font-size:10px}.auth-switch button{padding:0;border:0;background:transparent;color:#607b58;font-weight:650}.auth-loading{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:12px;background:#f8f8f6;color:#788174;font-size:12px}.auth-loading .brand-mark{display:grid}
+@media(max-width:480px){.auth-card{padding:27px 22px}.auth-brand{margin-bottom:34px}.auth-card h1{font-size:25px}}
+
+.timer-mode-tabs{display:flex;gap:7px;margin:0 0 20px;padding:4px;border:1px solid #e8ece5;border-radius:10px;background:#fff}
+.timer-mode-tabs button{min-height:31px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:#879087;font-size:10px}
+.timer-mode-tabs button.active{background:#edf3e9;color:#4d6b4b;font-weight:650}
+.timer-edit-duration{display:inline-flex;align-items:center;gap:5px;margin:-10px 0 8px;padding:6px 9px;border:1px solid #e5e9e1;border-radius:7px;background:#fff;color:#71816e;font-size:9px}
+.timer-edit-duration:hover{background:#f6f8f4}
+.timer-duration-editor{width:min(100%,310px);display:grid;grid-template-columns:1fr 88px;align-items:center;gap:7px 10px;margin:0 0 8px;padding:12px;border:1px solid #e5e9e1;border-radius:10px;background:#fff;text-align:left}
+.timer-duration-editor>label{color:#63705f;font-size:10px;font-weight:600}
+.timer-duration-editor>input{width:100%;height:32px;padding:0 8px;border:1px solid #e0e5dd;border-radius:6px;color:#394539;font-size:12px}
+.timer-duration-editor>span,.timer-duration-editor>small{grid-column:1/-1;color:#899187;font-size:8px}
+.timer-duration-editor>small{color:#b46052}
+.timer-duration-editor>div{grid-column:1/-1;display:flex;justify-content:flex-end;gap:7px}
+.timer-duration-editor>div button{height:29px;padding:0 9px;font-size:9px}
+.timer-settings-message{margin:10px 0 0;color:#71816e;font-size:10px}
+.timer-task-select{display:flex;align-items:center;gap:9px;margin:14px 0 0;padding:7px 10px;border:1px solid #e8ece5;border-radius:20px;background:#fff;color:#899187;font-size:8px;letter-spacing:.6px}
+.timer-task-select select{max-width:min(55vw,280px);border:0;outline:0;background:transparent;color:#4d564d;font-size:10px;letter-spacing:0}
+.focus-controls .timer-skip{gap:4px}
+.timer-shortcuts{display:flex;align-items:center;gap:6px;margin:10px 0 0;color:#929a91;font-size:8px}
+.timer-shortcuts kbd{min-width:19px;height:19px;display:grid;place-items:center;border:1px solid #e5e9e1;border-radius:5px;background:#fff;color:#687666;font-size:8px}
+.focus-done:disabled{opacity:.55;cursor:not-allowed}
+.schedule-priority{gap:6px}
+.start-task-timer{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border:1px solid #e7ebe4;border-radius:6px;background:#fff;color:#688264;font-size:8px}
+.start-task-timer:hover{background:#f1f5ee}
+@media(max-width:600px){.timer-mode-tabs{margin-bottom:15px}.timer-mode-tabs button{padding:0 8px;font-size:9px}.timer-dial{width:220px;height:220px}}
